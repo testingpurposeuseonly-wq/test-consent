@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { OFFICES, PRODUCTS, SERVICES, SOCIAL } from "@/lib/site-data";
-import CookieSettingsLink from "./CookieSettingsLink";
 import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
@@ -91,7 +90,6 @@ export default function Footer() {
           <span>©{new Date().getFullYear()} Skillmine. All rights reserved.</span>
           <div className="footer-legal">
             <Link href="/privacy-policy">Privacy policy</Link>
-            <CookieSettingsLink />
             <Link href="/sandbox">Developer sandbox</Link>
           </div>
         </div>
