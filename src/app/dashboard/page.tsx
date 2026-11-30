@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Redirect Destination", robots: { index: false } };
 
 export default async function DashboardPage({
   searchParams,
@@ -8,41 +11,29 @@ export default async function DashboardPage({
   const params = await searchParams;
 
   return (
-    <main className="center-page">
-      <div className="section-card">
-        <div className="section-header">
-          <div>
-            <span className="tag tag-green" style={{ marginBottom: "0.5rem" }}>
-              Redirect Destination Verified
-            </span>
-            <h1 style={{ margin: "0.25rem 0 0", fontSize: "1.45rem" }}>
-              Skillmine Operations Console
-            </h1>
-            <p>Unified landing target for DataV, Imperum, and redirect test flows.</p>
-          </div>
+    <section className="center-page">
+      <div className="panel">
+        <span className="chip success">Redirect destination reached</span>
+        <h1>Skillmine Dashboard</h1>
+        <p className="muted">Landing target for the sandbox redirect flows.</p>
+
+        <div className="kv">
+          <span>Detected redirect source (?from)</span>
+          <code>{params.from ?? "direct navigation"}</code>
         </div>
 
-        <div className="subcard" style={{ marginBottom: "1rem" }}>
-          <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Detected Redirect Source (<code>?from</code>)
-          </div>
-          <div style={{ fontSize: "1.15rem", fontWeight: 600, marginTop: "0.25rem" }}>
-            <code>{params.from ?? "direct navigation"}</code>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap" }}>
-          <Link className="btn" href="/">
-            Back to Skillmine Dashboard
+        <div className="actions">
+          <Link className="btn btn-primary" href="/sandbox">
+            Back to sandbox
           </Link>
-          <a className="btn btn-secondary" href="/protected">
-            Open Protected GRC Console
+          <a className="btn btn-outline" href="/protected">
+            Protected page
           </a>
-          <Link className="btn btn-secondary" href="/login">
-            Skillmine Auth SSO
+          <Link className="btn btn-outline" href="/">
+            Home
           </Link>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

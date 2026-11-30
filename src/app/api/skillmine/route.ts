@@ -1,19 +1,14 @@
 import { NextResponse } from "next/server";
-import { SKILLMINE_PILLARS, SKILLMINE_PRODUCTS } from "@/lib/skillmine-data";
+import { INDUSTRIES, OFFICES, PRODUCTS, SERVICES } from "@/lib/site-data";
 
 export async function GET() {
   return NextResponse.json({
-    company: "Skillmine Technology Consulting",
+    company: "Skillmine",
     website: "https://skill-mine.com",
-    regions: ["India", "Middle East (KSA)", "Global"],
-    metrics: {
-      activeProducts: SKILLMINE_PRODUCTS.length,
-      servicePillars: SKILLMINE_PILLARS.length,
-      complianceScore: "99.4%",
-      socUptime: "99.99%",
-    },
-    products: SKILLMINE_PRODUCTS,
-    pillars: SKILLMINE_PILLARS,
+    services: SERVICES.map(({ slug, title, offerings }) => ({ slug, title, offerings })),
+    products: PRODUCTS.map(({ id, name, category }) => ({ id, name, category })),
+    industries: INDUSTRIES.map((i) => i.name),
+    offices: OFFICES.map((o) => `${o.city}, ${o.country}`),
     timestamp: new Date().toISOString(),
   });
 }

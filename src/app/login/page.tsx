@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/Icon";
+
+export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 
 export default async function LoginPage({
   searchParams,
@@ -9,39 +13,38 @@ export default async function LoginPage({
   const nextPath = params.next || "/protected";
 
   return (
-    <main className="center-page">
-      <div className="section-card">
-        <div className="brand" style={{ marginBottom: "1rem" }}>
-          <div className="brand-mark">SM</div>
-          <div>
-            <div className="brand-title">Skillmine Auth (SSO / MFA Sandbox)</div>
-            <div className="brand-sub">Centralized Identity &amp; Access Gate</div>
-          </div>
+    <section className="center-page">
+      <div className="panel narrow">
+        <div className="icon-badge">
+          <Icon name="key" />
         </div>
+        <h1>Sign in</h1>
+        <p className="muted">Test sign-in powered by a session cookie.</p>
 
         {params.from && (
-          <div className="subcard" style={{ marginBottom: "1rem" }}>
-            Redirected from <code>{params.from}</code> &middot; Intended destination:{" "}
+          <div className="kv">
+            <span>Redirected from</span>
+            <code>{params.from}</code>
+            <span>Destination after sign-in</span>
             <code>{nextPath}</code>
           </div>
         )}
 
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-          Submitting signs into the test session via <code>POST /api/login</code>, sets an{" "}
-          <code>httpOnly</code> <code>test_auth=1</code> cookie, and redirects with HTTP{" "}
-          <code>303</code>.
+        <p className="small muted">
+          Submitting calls <code>POST /api/login</code>, sets an <code>httpOnly</code>{" "}
+          <code>test_auth=1</code> cookie and redirects with HTTP <code>303</code>.
         </p>
 
-        <form action="/api/login" method="POST" style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
+        <form action="/api/login" method="POST" className="actions">
           <input type="hidden" name="next" value={nextPath} />
-          <button type="submit" className="btn">
-            Authenticate &amp; Redirect to {nextPath}
+          <button type="submit" className="btn btn-primary">
+            Sign in &amp; continue
           </button>
-          <Link className="btn btn-secondary" href="/">
-            Back to Dashboard
+          <Link className="btn btn-outline" href="/sandbox">
+            Cancel
           </Link>
         </form>
       </div>
-    </main>
+    </section>
   );
 }

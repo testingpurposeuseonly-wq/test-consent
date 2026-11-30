@@ -9,27 +9,10 @@ export default function ApiTester() {
   const [output, setOutput] = useState<string>("Click a button to test a backend endpoint.");
   const [loading, setLoading] = useState(false);
 
-  async function callHealth() {
+  async function call(path: string, init?: RequestInit) {
     setLoading(true);
     try {
-      const res = await fetch("/api/health");
-      const data = await res.json();
-      setOutput(JSON.stringify({ status: res.status, data }, null, 2));
-    } catch (err) {
-      setOutput(`Error: ${String(err)}`);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function callEcho() {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/echo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
-      });
+      const res = await fetch(path, init);
       const data = await res.json();
       setOutput(JSON.stringify({ status: res.status, data }, null, 2));
     } catch (err) {
@@ -40,30 +23,41 @@ export default function ApiTester() {
   }
 
   return (
-    <div className="card">
-      <h2>Backend API &amp; Client Redirect Tester</h2>
-      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
-        <button className="btn" onClick={callHealth} disabled={loading}>
+    <div className="plain-card">
+      <h2>Backend API &amp; client redirect tester</h2>
+      <div className="actions" style={{ marginBottom: "1rem" }}>
+        <button className="btn btn-primary btn-sm" onClick={() => call("/api/health")} disabled={loading}>
           GET /api/health
+        </button>
+        <button className="btn btn-primary btn-sm" onClick={() => call("/api/skillmine")} disabled={loading}>
+          GET /api/skillmine
         </button>
         <input
           type="text"
+          className="inline-input"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-label="Echo payload message"
           placeholder="Message for /api/echo"
         />
-        <button className="btn" onClick={callEcho} disabled={loading}>
+        <button
+          className="btn btn-primary btn-sm"
+          disabled={loading}
+          onClick={() =>
+            call("/api/echo", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message }),
+            })
+          }
+        >
           POST /api/echo
         </button>
-        <button
-          className="btn btn-secondary"
-          onClick={() => router.push("/dashboard?from=client-router")}
-        >
-          Client Router Redirect
+        <button className="btn btn-outline btn-sm" onClick={() => router.push("/dashboard?from=client-router")}>
+          Client router redirect
         </button>
       </div>
-      <pre>{output}</pre>
+      <pre className="code-out">{output}</pre>
     </div>
   );
 }

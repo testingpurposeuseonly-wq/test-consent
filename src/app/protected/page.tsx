@@ -1,45 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Protected Area", robots: { index: false } };
 
 export default function ProtectedPage() {
   return (
-    <main className="center-page">
-      <div className="section-card">
-        <span className="tag tag-green" style={{ marginBottom: "0.6rem" }}>
-          Zero Trust Gate Passed
-        </span>
-        <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.45rem" }}>
-          COMPLYment &amp; Managed SOC Console
-        </h1>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-          Access granted via <code>test_auth=1</code> cookie or <code>?allow=1</code> bypass.
+    <section className="center-page">
+      <div className="panel">
+        <span className="chip success">Access granted</span>
+        <h1>Protected area</h1>
+        <p className="muted">
+          You reached this page with the <code>test_auth=1</code> cookie or the{" "}
+          <code>?allow=1</code> bypass.
         </p>
 
-        <div className="card-grid-2" style={{ margin: "1rem 0 1.25rem" }}>
-          <div className="subcard">
-            <div className="kpi-label">Active Frameworks</div>
-            <div style={{ fontWeight: 600, marginTop: "0.25rem" }}>
-              ISO 27001 · DPDP · HIPAA · GDPR
-            </div>
-          </div>
-          <div className="subcard">
-            <div className="kpi-label">SOC Posture</div>
-            <div style={{ fontWeight: 600, marginTop: "0.25rem", color: "#86efac" }}>
-              0 Critical Alerts · ZTNA Active
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
+        <div className="actions">
           <form action="/api/logout" method="POST">
-            <button type="submit" className="btn">
-              Revoke Session &amp; Redirect Home
+            <button type="submit" className="btn btn-primary">
+              Sign out
             </button>
           </form>
-          <Link className="btn btn-secondary" href="/">
-            Back to Skillmine Dashboard
+          <Link className="btn btn-outline" href="/sandbox">
+            Back to sandbox
           </Link>
         </div>
       </div>
-    </main>
+    </section>
   );
 }
