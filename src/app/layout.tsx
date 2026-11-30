@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Next.js Redirect & Backend Test App",
-  description: "Minimal frontend and backend Next.js app with multiple redirect flows for testing.",
+  title: "Skillmine — Operations & Redirect Test Dashboard",
+  description:
+    "Interactive Skillmine Technology Consulting test dashboard with proprietary platform overview, backend APIs, and redirect/SSO test flows.",
 };
 
 export default function RootLayout({

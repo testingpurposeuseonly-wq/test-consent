@@ -9,26 +9,36 @@ export default async function LoginPage({
   const nextPath = params.next || "/protected";
 
   return (
-    <main>
-      <div className="card">
-        <h1>Test Login</h1>
+    <main className="center-page">
+      <div className="section-card">
+        <div className="brand" style={{ marginBottom: "1rem" }}>
+          <div className="brand-mark">SM</div>
+          <div>
+            <div className="brand-title">Skillmine Auth (SSO / MFA Sandbox)</div>
+            <div className="brand-sub">Centralized Identity &amp; Access Gate</div>
+          </div>
+        </div>
+
         {params.from && (
-          <p>
-            Redirected here from: <code>{params.from}</code> (intended target:{" "}
-            <code>{nextPath}</code>)
-          </p>
+          <div className="subcard" style={{ marginBottom: "1rem" }}>
+            Redirected from <code>{params.from}</code> &middot; Intended destination:{" "}
+            <code>{nextPath}</code>
+          </div>
         )}
-        <p>
-          Submitting this form hits <code>POST /api/login</code>, sets an{" "}
-          <code>httpOnly</code> <code>test_auth=1</code> cookie, and redirects with HTTP 303.
+
+        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
+          Submitting signs into the test session via <code>POST /api/login</code>, sets an{" "}
+          <code>httpOnly</code> <code>test_auth=1</code> cookie, and redirects with HTTP{" "}
+          <code>303</code>.
         </p>
-        <form action="/api/login" method="POST" style={{ display: "flex", gap: "0.75rem" }}>
+
+        <form action="/api/login" method="POST" style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
           <input type="hidden" name="next" value={nextPath} />
           <button type="submit" className="btn">
-            Sign in &amp; Redirect to {nextPath}
+            Authenticate &amp; Redirect to {nextPath}
           </button>
           <Link className="btn btn-secondary" href="/">
-            Back Home
+            Back to Dashboard
           </Link>
         </form>
       </div>
